@@ -14,7 +14,6 @@ let package = Package(
     products: [
         .library(name: "Indexed", targets: ["Indexed"]),
 
-        .library(name: "Indexed Foundation Integration", targets: ["Indexed Foundation Integration"]),
         .library(name: "Indexed Test Support", targets: ["Indexed Test Support"]),
     ],
     dependencies: [
@@ -52,13 +51,6 @@ let package = Package(
             path: "Sources/Indexed"
         ),
 
-        .target(
-            name: "Indexed Foundation Integration",
-            dependencies: [
-                .target(name: "Indexed")
-            ],
-            path: "Sources/Indexed Foundation Integration"
-        ),
         .target(
             name: "Indexed Test Support",
             dependencies: [
