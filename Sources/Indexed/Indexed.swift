@@ -361,3 +361,9 @@ extension Indexed.Reversed.Iterator: Swift::Sendable where Bound: Swift::Sendabl
 extension Indexed.Iterator: Swift::Copyable where Bound: Swift::Copyable {}
 
 extension Indexed.Reversed.Iterator: Swift::Copyable where Bound: Swift::Copyable {}
+
+extension Indexed: Swift::Sequence where Bound: Copyable {
+
+    @inlinable
+    public var underestimatedCount: Int { Int(clamping: count.underlying.rawValue) }
+}
