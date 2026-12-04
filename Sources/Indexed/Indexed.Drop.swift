@@ -22,12 +22,7 @@ extension Indexed.Drop where Bound: Copyable {
         _ count: Indexed<Bound>.Index.Count
     ) -> Indexed<Bound> {
         let newStart = base.start.advance.clamped(by: count, to: base.end)
-        return Indexed<Bound>(
-            __unchecked: (),
-            start: newStart,
-            end: base.end,
-            transform: base.transform
-        )
+        return Indexed<Bound>(base, start: newStart, end: base.end)
     }
 
     @inlinable

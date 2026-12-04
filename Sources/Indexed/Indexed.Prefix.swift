@@ -23,12 +23,7 @@ extension Indexed.Prefix where Bound: Copyable {
     ) -> Indexed<Bound> {
         let newEnd = base.start.advance.clamped(by: count, to: base.end)
 
-        return Indexed<Bound>(
-            __unchecked: (),
-            start: base.start,
-            end: newEnd,
-            transform: base.transform
-        )
+        return Indexed<Bound>(base, start: base.start, end: newEnd)
     }
 
     @inlinable

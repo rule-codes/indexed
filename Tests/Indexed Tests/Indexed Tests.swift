@@ -15,32 +15,32 @@ enum `Indexed values generate elements` {
 extension `Indexed values generate elements`.`Indexed values generate transformed elements within their bounds` {
 
     @Test
-    func `init creates vector with correct bounds`() throws(VectorTestError) {
+    func `init creates vector with correct bounds`() throws(Indexed<Int>.Overflow) {
         let vector: Indexed = try Indexed(0..<10) { $0 }
         #expect(vector.count == 10)
         #expect(!vector.isEmpty)
     }
 
     @Test
-    func `count property returns correct value`() throws(VectorTestError) {
+    func `count property returns correct value`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(5..<15) { $0 }
         #expect(vector.count == 10)
     }
 
     @Test
-    func `isEmpty returns true for empty vector`() throws(VectorTestError) {
+    func `isEmpty returns true for empty vector`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(5..<5) { $0 }
         #expect(vector.isEmpty)
     }
 
     @Test
-    func `isEmpty returns false for non-empty vector`() throws(VectorTestError) {
+    func `isEmpty returns false for non-empty vector`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<1) { $0 }
         #expect(!vector.isEmpty)
     }
 
     @Test
-    func `transform applies correctly`() throws(VectorTestError) {
+    func `transform applies correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 * 2 }
         var results: [Int] = []
         vector.forEach { results.append($0) }
@@ -48,7 +48,7 @@ extension `Indexed values generate elements`.`Indexed values generate transforme
     }
 
     @Test
-    func `makeIterator produces correct sequence`() throws(VectorTestError) {
+    func `makeIterator produces correct sequence`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<3) { $0 + 10 }
         var iterator: Indexed<Int>.Iterator = vector.makeIterator()
         #expect(iterator.next() == 10)
@@ -58,7 +58,7 @@ extension `Indexed values generate elements`.`Indexed values generate transforme
     }
 
     @Test
-    func `reversed produces elements in reverse order`() throws(VectorTestError) {
+    func `reversed produces elements in reverse order`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         let reversed = vector.reversed()
         var results: [Int] = []
@@ -67,34 +67,34 @@ extension `Indexed values generate elements`.`Indexed values generate transforme
     }
 
     @Test
-    func `first returns matching element`() throws(VectorTestError) {
+    func `first returns matching element`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 * 2 }
         let result = vector.first { $0 > 10 }
         #expect(result == 12)
     }
 
     @Test
-    func `first returns nil when no match`() throws(VectorTestError) {
+    func `first returns nil when no match`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let result = vector.first { $0 > 100 }
         #expect(result == nil)
     }
 
     @Test
-    func `count(where:) returns correct count`() throws(VectorTestError) {
+    func `count(where:) returns correct count`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let evenCount = vector.count(where: { $0 % 2 == 0 })
         #expect(evenCount == 5)
     }
 
     @Test
-    func `contains returns true when predicate matches`() throws(VectorTestError) {
+    func `contains returns true when predicate matches`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         #expect(vector.contains { $0 == 7 })
     }
 
     @Test
-    func `contains returns false when predicate doesn't match`() throws(VectorTestError) {
+    func `contains returns false when predicate doesn't match`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         #expect(!vector.contains { $0 == 100 })
     }
@@ -103,7 +103,7 @@ extension `Indexed values generate elements`.`Indexed values generate transforme
 extension `Indexed values generate elements`.`Indexed values preserve traversal behavior at empty and singleton bounds` {
 
     @Test
-    func `empty vector forEach does nothing`() throws(VectorTestError) {
+    func `empty vector forEach does nothing`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<0) { $0 }
         var count = 0
         vector.forEach { _ in count += 1 }
@@ -111,19 +111,19 @@ extension `Indexed values generate elements`.`Indexed values preserve traversal 
     }
 
     @Test
-    func `empty vector first returns nil`() throws(VectorTestError) {
+    func `empty vector first returns nil`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<0) { $0 }
         #expect(vector.first { _ in true } == nil)
     }
 
     @Test
-    func `empty vector count(where:) returns zero`() throws(VectorTestError) {
+    func `empty vector count(where:) returns zero`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<0) { $0 }
         #expect(vector.count(where: { _ in true }) == 0)
     }
 
     @Test
-    func `single element vector works correctly`() throws(VectorTestError) {
+    func `single element vector works correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<1) { $0 * 10 }
         #expect(vector.count == 1)
         #expect(vector.first { _ in true } == 0)
@@ -134,13 +134,13 @@ extension `Indexed values generate elements`.`Indexed values preserve traversal 
     }
 
     @Test
-    func `large vector count is efficient (O(1))`() throws(VectorTestError) {
+    func `large vector count is efficient (O(1))`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<1_000_000) { $0 }
         #expect(vector.count == 1_000_000)
     }
 
     @Test
-    func `negative transform values work`() throws(VectorTestError) {
+    func `negative transform values work`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { -$0 }
         var results: [Int] = []
         vector.forEach { results.append($0) }
@@ -156,21 +156,21 @@ enum `Reversed indexed values generate elements` {
 extension `Reversed indexed values generate elements`.`Reversed indexed values visit matching elements from the end` {
 
     @Test
-    func `reversed count matches original`() throws(VectorTestError) {
+    func `reversed count matches original`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let reversed = vector.reversed()
         #expect(reversed.count == 10)
     }
 
     @Test
-    func `reversed isEmpty matches original`() throws(VectorTestError) {
+    func `reversed isEmpty matches original`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(5..<5) { $0 }
         let reversed = vector.reversed()
         #expect(reversed.isEmpty)
     }
 
     @Test
-    func `reversed iterator produces correct order`() throws(VectorTestError) {
+    func `reversed iterator produces correct order`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<3) { $0 }
         let reversed = vector.reversed()
         var iterator: Indexed<Int>.Reversed.Iterator = reversed.makeIterator()
@@ -181,7 +181,7 @@ extension `Reversed indexed values generate elements`.`Reversed indexed values v
     }
 
     @Test
-    func `reversed first finds from end`() throws(VectorTestError) {
+    func `reversed first finds from end`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let reversed = vector.reversed()
         let result = reversed.first { $0 < 5 }
@@ -189,7 +189,7 @@ extension `Reversed indexed values generate elements`.`Reversed indexed values v
     }
 
     @Test
-    func `reversed count(where:) works correctly`() throws(VectorTestError) {
+    func `reversed count(where:) works correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let reversed = vector.reversed()
         #expect(reversed.count(where: { $0 % 2 == 0 }) == 5)
@@ -200,7 +200,7 @@ extension `Reversed indexed values generate elements`.`Reversed indexed values v
 extension `Reversed indexed values generate elements`.`Reversed indexed values preserve empty and singleton traversal` {
 
     @Test
-    func `empty reversed vector works`() throws(VectorTestError) {
+    func `empty reversed vector works`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<0) { $0 }
         let reversed = vector.reversed()
         #expect(reversed.isEmpty)
@@ -208,7 +208,7 @@ extension `Reversed indexed values generate elements`.`Reversed indexed values p
     }
 
     @Test
-    func `single element reversed works`() throws(VectorTestError) {
+    func `single element reversed works`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<1) { $0 * 5 }
         let reversed = vector.reversed()
         #expect(reversed.count == 1)
@@ -229,7 +229,7 @@ enum `Indexed iteration preserves bounds` {
 extension `Indexed iteration preserves bounds`.`Indexed iterators remain exhausted after visiting their complete extent` {
 
     @Test
-    func `INVARIANT: Iterator returns nil forever after exhaustion`() throws(VectorTestError) {
+    func `INVARIANT: Iterator returns nil forever after exhaustion`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<3) { $0 }
         var iterator: Indexed<Int>.Iterator = vector.makeIterator()
 
@@ -244,7 +244,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iterators remain exhaust
 
     @Test
     func `INVARIANT: Reversed iterator returns nil forever after exhaustion`()
-        throws(VectorTestError)
+        throws(Indexed<Int>.Overflow)
     {
         let vector = try Indexed(0..<3) { $0 }
         var iterator: Indexed<Int>.Reversed.Iterator = vector.reversed().makeIterator()
@@ -259,7 +259,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iterators remain exhaust
     }
 
     @Test
-    func `INVARIANT: Empty iterator returns nil immediately and forever`() throws(VectorTestError) {
+    func `INVARIANT: Empty iterator returns nil immediately and forever`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<0) { $0 }
         var iterator: Indexed<Int>.Iterator = vector.makeIterator()
 
@@ -269,7 +269,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iterators remain exhaust
     }
 
     @Test
-    func `INVARIANT: Iterator count matches vector.count exactly`() throws(VectorTestError) {
+    func `INVARIANT: Iterator count matches vector.count exactly`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 2, 10, 100, 1000] {
             let vector = try Indexed(0..<size) { $0 }
             var iterator: Indexed<Int>.Iterator = vector.makeIterator()
@@ -287,7 +287,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iterators remain exhaust
     }
 
     @Test
-    func `INVARIANT: Reversed iterator count matches vector.count exactly`() throws(VectorTestError) {
+    func `INVARIANT: Reversed iterator count matches vector.count exactly`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 2, 10, 100, 1000] {
             let vector = try Indexed(0..<size) { $0 }
             var iterator: Indexed<Int>.Reversed.Iterator = vector.reversed().makeIterator()
@@ -308,7 +308,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iterators remain exhaust
 extension `Indexed iteration preserves bounds`.`Indexed search and count results agree with their predicates` {
 
     @Test
-    func `Indexed containment agrees with the existence of a first matching element`() throws(VectorTestError) {
+    func `Indexed containment agrees with the existence of a first matching element`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 5, 20] {
             let vector1 = try Indexed(0..<size) { $0 }
             let vector2 = try Indexed(0..<size) { $0 }
@@ -329,7 +329,7 @@ extension `Indexed iteration preserves bounds`.`Indexed search and count results
     }
 
     @Test
-    func `Counting every indexed element agrees with the stored count`() throws(VectorTestError) {
+    func `Counting every indexed element agrees with the stored count`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 5, 100] {
             let vector = try Indexed(0..<size) { $0 }
             let countWhere = vector.count(where: { _ in true })
@@ -341,7 +341,7 @@ extension `Indexed iteration preserves bounds`.`Indexed search and count results
     }
 
     @Test
-    func `Counting with a false predicate returns zero for every indexed extent`() throws(VectorTestError) {
+    func `Counting with a false predicate returns zero for every indexed extent`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 5, 100] {
             let vector = try Indexed(0..<size) { $0 }
             let countWhere = vector.count(where: { _ in false })
@@ -354,7 +354,7 @@ extension `Indexed iteration preserves bounds`.`Indexed search and count results
 
     @Test
     func `INVARIANT: Transform is deterministic - same index gives same value`()
-        throws(VectorTestError)
+        throws(Indexed<Int>.Overflow)
     {
         let vector = try Indexed(0..<5) { i in
             i * 7 + 3
@@ -377,7 +377,7 @@ extension `Indexed iteration preserves bounds`.`Indexed search and count results
 extension `Indexed iteration preserves bounds`.`Draining indexed values empties forward and reversed traversal` {
 
     @Test
-    func `INVARIANT: drain empties the vector completely`() throws(VectorTestError) {
+    func `INVARIANT: drain empties the vector completely`() throws(Indexed<Int>.Overflow) {
         var vector = try Indexed(0..<10) { $0 }
         var drained: [Int] = []
 
@@ -388,7 +388,7 @@ extension `Indexed iteration preserves bounds`.`Draining indexed values empties 
     }
 
     @Test
-    func `INVARIANT: drain on empty vector does nothing`() throws(VectorTestError) {
+    func `INVARIANT: drain on empty vector does nothing`() throws(Indexed<Int>.Overflow) {
         var vector = try Indexed(0..<0) { $0 }
         var drainCount = 0
 
@@ -399,7 +399,7 @@ extension `Indexed iteration preserves bounds`.`Draining indexed values empties 
     }
 
     @Test
-    func `INVARIANT: double drain yields nothing second time`() throws(VectorTestError) {
+    func `INVARIANT: double drain yields nothing second time`() throws(Indexed<Int>.Overflow) {
         var vector = try Indexed(0..<5) { $0 }
         var first: [Int] = []
         var second: [Int] = []
@@ -412,7 +412,7 @@ extension `Indexed iteration preserves bounds`.`Draining indexed values empties 
     }
 
     @Test
-    func `INVARIANT: reversed drain empties the vector completely`() throws(VectorTestError) {
+    func `INVARIANT: reversed drain empties the vector completely`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         var reversed = vector.reversed()
         var drained: [Int] = []
@@ -427,7 +427,7 @@ extension `Indexed iteration preserves bounds`.`Draining indexed values empties 
 extension `Indexed iteration preserves bounds`.`Forward and reversed indexed traversal preserve elements and matching counts` {
 
     @Test
-    func `INVARIANT: Forward + Reversed cover all elements exactly once`() throws(VectorTestError) {
+    func `INVARIANT: Forward + Reversed cover all elements exactly once`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 5, 20] {
             var forward: [Int] = []
             var backward: [Int] = []
@@ -453,7 +453,7 @@ extension `Indexed iteration preserves bounds`.`Forward and reversed indexed tra
     }
 
     @Test
-    func `Forward and reversed indexed traversal count the same matching elements`() throws(VectorTestError) {
+    func `Forward and reversed indexed traversal count the same matching elements`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 5, 20] {
             let vector1 = try Indexed(0..<size) { $0 }
             let vector2 = try Indexed(0..<size) { $0 }
@@ -470,7 +470,7 @@ extension `Indexed iteration preserves bounds`.`Forward and reversed indexed tra
 extension `Indexed iteration preserves bounds`.`Indexed iteration preserves transformed values across offset and numeric boundaries` {
 
     @Test
-    func `INVARIANT: Offset vectors work correctly`() throws(VectorTestError) {
+    func `INVARIANT: Offset vectors work correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(100..<105) { $0 }
         var results: [Int] = []
         var iter: Indexed<Int>.Iterator = vector.makeIterator()
@@ -481,7 +481,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iteration preserves tran
     }
 
     @Test
-    func `INVARIANT: Large offset vectors work correctly`() throws(VectorTestError) {
+    func `INVARIANT: Large offset vectors work correctly`() throws(Indexed<Int>.Overflow) {
         let start = 1_000_000
         let vector = try Indexed(start..<(start + 5)) { $0 }
 
@@ -493,7 +493,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iteration preserves tran
     }
 
     @Test
-    func `Indexed transformations preserve representable values near Int max`() throws(VectorTestError) {
+    func `Indexed transformations preserve representable values near Int max`() throws(Indexed<Int>.Overflow) {
 
         let vector = try Indexed(0..<5) { Int.max - 10 + $0 }
         var results: [Int] = []
@@ -506,7 +506,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iteration preserves tran
     }
 
     @Test
-    func `INVARIANT: Negative start vectors work`() throws(VectorTestError) {
+    func `INVARIANT: Negative start vectors work`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(-5..<5) { $0 }
         #expect(vector.count == 10)
 
@@ -518,7 +518,7 @@ extension `Indexed iteration preserves bounds`.`Indexed iteration preserves tran
     }
 
     @Test
-    func `INVARIANT: Complex transform maintains invariants`() throws(VectorTestError) {
+    func `INVARIANT: Complex transform maintains invariants`() throws(Indexed<Int>.Overflow) {
 
         let vector = try Indexed(1..<6) { n in n * (n + 1) / 2 }
 
@@ -531,14 +531,14 @@ extension `Indexed iteration preserves bounds`.`Indexed iteration preserves tran
     }
 
     @Test
-    func `INVARIANT: first returns first matching, not any matching`() throws(VectorTestError) {
+    func `INVARIANT: first returns first matching, not any matching`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<100) { $0 }
         let result = vector.first { $0 > 50 }
         #expect(result == 51, "first should return 51, not any value > 50")
     }
 
     @Test
-    func `INVARIANT: reversed first returns last matching from original`() throws(VectorTestError) {
+    func `INVARIANT: reversed first returns last matching from original`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<100) { $0 }
         let reversed = vector.reversed()
         let result = reversed.first { $0 < 50 }
@@ -553,7 +553,7 @@ enum `Indexed iteration handles repeated traversal` {
 extension `Indexed iteration handles repeated traversal`.`Repeated indexed traversals preserve counts and element order` {
 
     @Test
-    func `STRESS: Many small vectors maintain invariants`() throws(VectorTestError) {
+    func `STRESS: Many small vectors maintain invariants`() throws(Indexed<Int>.Overflow) {
         for i in 0..<100 {
             let vector = try Indexed(i..<(i + 10)) { $0 * 2 }
             #expect(vector.count == 10)
@@ -579,7 +579,7 @@ enum `Indexed slicing preserves order` {
 extension `Indexed slicing preserves order`.`Indexed dropping removes the requested leading elements` {
 
     @Test
-    func `drop.first returns Indexed with adjusted start (O(1))`() throws(VectorTestError) {
+    func `drop.first returns Indexed with adjusted start (O(1))`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let dropped = vector.drop.first(3)
 
@@ -592,40 +592,40 @@ extension `Indexed slicing preserves order`.`Indexed dropping removes the reques
     }
 
     @Test
-    func `drop.first with count >= size returns empty vector`() throws(VectorTestError) {
+    func `drop.first with count >= size returns empty vector`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         #expect(vector.drop.first(5).isEmpty)
         #expect(vector.drop.first(10).isEmpty)
     }
 
     @Test
-    func `drop.first(0) returns equivalent vector`() throws(VectorTestError) {
+    func `drop.first(0) returns equivalent vector`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         let dropped = vector.drop.first(0)
         #expect(dropped.count == 5)
     }
 
     @Test
-    func `drop.while returns array (O(n))`() throws(VectorTestError) {
+    func `drop.while returns array (O(n))`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let result = vector.drop.while { $0 < 5 }
         #expect(result == [5, 6, 7, 8, 9])
     }
 
     @Test
-    func `drop.while with always-true predicate returns empty array`() throws(VectorTestError) {
+    func `drop.while with always-true predicate returns empty array`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         #expect(vector.drop.while { _ in true } == [])
     }
 
     @Test
-    func `drop.while with always-false predicate returns all elements`() throws(VectorTestError) {
+    func `drop.while with always-false predicate returns all elements`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         #expect(vector.drop.while { _ in false } == [0, 1, 2, 3, 4])
     }
 
     @Test
-    func `Dropping indexed elements preserves the transformation of remaining elements`() throws(VectorTestError) {
+    func `Dropping indexed elements preserves the transformation of remaining elements`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 * 2 }
         let dropped = vector.drop.first(2)
 
@@ -639,7 +639,7 @@ extension `Indexed slicing preserves order`.`Indexed dropping removes the reques
 extension `Indexed slicing preserves order`.`Indexed prefixes retain the requested leading elements` {
 
     @Test
-    func `prefix.first returns Indexed with adjusted end (O(1))`() throws(VectorTestError) {
+    func `prefix.first returns Indexed with adjusted end (O(1))`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let prefixed = vector.prefix.first(3)
 
@@ -652,39 +652,39 @@ extension `Indexed slicing preserves order`.`Indexed prefixes retain the request
     }
 
     @Test
-    func `prefix.first with count >= size returns equivalent vector`() throws(VectorTestError) {
+    func `prefix.first with count >= size returns equivalent vector`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         #expect(vector.prefix.first(5).count == 5)
         #expect(vector.prefix.first(10).count == 5)
     }
 
     @Test
-    func `prefix.first(0) returns empty vector`() throws(VectorTestError) {
+    func `prefix.first(0) returns empty vector`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         #expect(vector.prefix.first(0).isEmpty)
     }
 
     @Test
-    func `prefix.while returns array (O(n))`() throws(VectorTestError) {
+    func `prefix.while returns array (O(n))`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let result = vector.prefix.while { $0 < 5 }
         #expect(result == [0, 1, 2, 3, 4])
     }
 
     @Test
-    func `prefix.while with always-true predicate returns all elements`() throws(VectorTestError) {
+    func `prefix.while with always-true predicate returns all elements`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         #expect(vector.prefix.while { _ in true } == [0, 1, 2, 3, 4])
     }
 
     @Test
-    func `prefix.while with always-false predicate returns empty array`() throws(VectorTestError) {
+    func `prefix.while with always-false predicate returns empty array`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 }
         #expect(vector.prefix.while { _ in false } == [])
     }
 
     @Test
-    func `Taking an indexed prefix preserves the transformation of retained elements`() throws(VectorTestError) {
+    func `Taking an indexed prefix preserves the transformation of retained elements`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<5) { $0 * 2 }
         let prefixed = vector.prefix.first(3)
 
@@ -698,7 +698,7 @@ extension `Indexed slicing preserves order`.`Indexed prefixes retain the request
 extension `Indexed slicing preserves order`.`Chained indexed slices preserve their computed bounds` {
 
     @Test
-    func `drop.first then prefix.first chains correctly (all O(1))`() throws(VectorTestError) {
+    func `drop.first then prefix.first chains correctly (all O(1))`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let result = vector.drop.first(2).prefix.first(3)
 
@@ -711,7 +711,7 @@ extension `Indexed slicing preserves order`.`Chained indexed slices preserve the
     }
 
     @Test
-    func `prefix.first then drop.first chains correctly`() throws(VectorTestError) {
+    func `prefix.first then drop.first chains correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let result = vector.prefix.first(5).drop.first(2)
 
@@ -724,7 +724,7 @@ extension `Indexed slicing preserves order`.`Chained indexed slices preserve the
     }
 
     @Test
-    func `multiple drop.first calls accumulate correctly`() throws(VectorTestError) {
+    func `multiple drop.first calls accumulate correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let result = vector.drop.first(2).drop.first(3)
 
@@ -737,7 +737,7 @@ extension `Indexed slicing preserves order`.`Chained indexed slices preserve the
     }
 
     @Test
-    func `multiple prefix.first calls take minimum`() throws(VectorTestError) {
+    func `multiple prefix.first calls take minimum`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let result = vector.prefix.first(7).prefix.first(3)
 
@@ -750,7 +750,7 @@ extension `Indexed slicing preserves order`.`Chained indexed slices preserve the
     }
 
     @Test
-    func `complex chaining maintains correct bounds`() throws(VectorTestError) {
+    func `complex chaining maintains correct bounds`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<20) { $0 }
         let result = vector
             .drop.first(5)
@@ -770,7 +770,7 @@ extension `Indexed slicing preserves order`.`Chained indexed slices preserve the
 extension `Indexed slicing preserves order`.`Reversed indexed slices select elements from the high end` {
 
     @Test
-    func `reversed drop.first skips from high end`() throws(VectorTestError) {
+    func `reversed drop.first skips from high end`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let reversed = vector.reversed()
         let dropped = reversed.drop.first(3)
@@ -784,7 +784,7 @@ extension `Indexed slicing preserves order`.`Reversed indexed slices select elem
     }
 
     @Test
-    func `reversed prefix.first takes from high end`() throws(VectorTestError) {
+    func `reversed prefix.first takes from high end`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let reversed = vector.reversed()
         let prefixed = reversed.prefix.first(3)
@@ -798,7 +798,7 @@ extension `Indexed slicing preserves order`.`Reversed indexed slices select elem
     }
 
     @Test
-    func `reversed drop.while works correctly`() throws(VectorTestError) {
+    func `reversed drop.while works correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let reversed = vector.reversed()
 
@@ -807,7 +807,7 @@ extension `Indexed slicing preserves order`.`Reversed indexed slices select elem
     }
 
     @Test
-    func `reversed prefix.while works correctly`() throws(VectorTestError) {
+    func `reversed prefix.while works correctly`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
         let reversed = vector.reversed()
 
@@ -816,7 +816,7 @@ extension `Indexed slicing preserves order`.`Reversed indexed slices select elem
     }
 
     @Test
-    func `Dropping and prefixing an empty reversed indexed value remain empty`() throws(VectorTestError) {
+    func `Dropping and prefixing an empty reversed indexed value remain empty`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<0) { $0 }
         let reversed = vector.reversed()
 
@@ -835,7 +835,7 @@ extension `Indexed slicing preserves bounds`.`Indexed slicing preserves transfor
 
     @Test
     func `INVARIANT: drop.first(n) + prefix.first(m) maintains correct total`()
-        throws(VectorTestError)
+        throws(Indexed<Int>.Overflow)
     {
         let sizes: [Indexed<UInt>.Index.Count] = [0, 1, 5, 20, 100]
 
@@ -862,7 +862,7 @@ extension `Indexed slicing preserves bounds`.`Indexed slicing preserves transfor
     }
 
     @Test
-    func `INVARIANT: drop.first preserves transform`() throws(VectorTestError) {
+    func `INVARIANT: drop.first preserves transform`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 * 3 + 1 }
         let dropped = vector.drop.first(3)
 
@@ -874,7 +874,7 @@ extension `Indexed slicing preserves bounds`.`Indexed slicing preserves transfor
     }
 
     @Test
-    func `INVARIANT: prefix.first preserves transform`() throws(VectorTestError) {
+    func `INVARIANT: prefix.first preserves transform`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 * 3 + 1 }
         let prefixed = vector.prefix.first(4)
 
@@ -886,7 +886,7 @@ extension `Indexed slicing preserves bounds`.`Indexed slicing preserves transfor
     }
 
     @Test
-    func `INVARIANT: drop(0) and prefix(count) are identity operations`() throws(VectorTestError) {
+    func `INVARIANT: drop(0) and prefix(count) are identity operations`() throws(Indexed<Int>.Overflow) {
         for size in [0, 1, 5, 20] {
             let vector = try Indexed(0..<size) { $0 }
 
@@ -902,7 +902,7 @@ extension `Indexed slicing preserves bounds`.`Indexed slicing preserves transfor
     }
 
     @Test
-    func `INVARIANT: order of operations matters`() throws(VectorTestError) {
+    func `INVARIANT: order of operations matters`() throws(Indexed<Int>.Overflow) {
         let vector = try Indexed(0..<10) { $0 }
 
         let dropThenPrefix = vector.drop.first(3).prefix.first(4)

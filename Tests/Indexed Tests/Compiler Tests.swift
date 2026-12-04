@@ -2,7 +2,7 @@
     import Foundation
     import Testing
 
-    @Suite struct `Public mutations cannot invalidate indexed bounds` {
+    @Suite struct `Compiler Tests` {
         @Test(arguments: ["Count", "Start", "End", "Reversed count"])
         func `The compiler rejects direct assignment`(fixture: String) throws {
             var products = Bundle.module.bundleURL

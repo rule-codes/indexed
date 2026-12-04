@@ -19,12 +19,7 @@ extension Indexed.Reversed.Prefix where Bound: Copyable {
     @inlinable
     public consuming func first(_ count: Indexed<Bound>.Index.Count) -> Indexed<Bound>.Reversed {
         let newStart = base.end.retreat.clamped(by: count, to: base.start)
-        return Indexed<Bound>.Reversed(
-            __unchecked: (),
-            start: newStart,
-            end: base.end,
-            transform: base.transform
-        )
+        return Indexed<Bound>.Reversed(base, start: newStart, end: base.end)
     }
 
     @inlinable
