@@ -17,6 +17,7 @@ let package = Package(
         .library(name: "Indexed Test Support", targets: ["Indexed Test Support"]),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/diagnostic", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/index",
             branch: "main"
@@ -67,6 +68,7 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Diagnostic Test Support", package: "diagnostic"),
             ],
             path: "Tests/Indexed Tests",
             resources: [.copy("Fixtures")]
