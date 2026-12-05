@@ -56,8 +56,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Indexed"),
                 .product(name: "Index Test Support", package: "index"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Support"
         ),

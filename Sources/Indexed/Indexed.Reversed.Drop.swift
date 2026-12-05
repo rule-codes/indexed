@@ -19,12 +19,7 @@ extension Indexed.Reversed.Drop where Bound: Copyable {
     @inlinable
     public consuming func first(_ count: Indexed<Bound>.Index.Count) -> Indexed<Bound>.Reversed {
         let newEnd = base.end.retreat.clamped(by: count, to: base.start)
-        return Indexed<Bound>.Reversed(
-            __unchecked: (),
-            start: base.start,
-            end: newEnd,
-            transform: base.transform
-        )
+        return Indexed<Bound>.Reversed(base, start: base.start, end: newEnd)
     }
 
     @inlinable

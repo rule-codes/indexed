@@ -1,7 +1,5 @@
 import Index_Test_Support
 public import Indexed
-public import Ordinal
-public import Tagged
 
 extension Indexed where Bound == UInt {
 
@@ -38,17 +36,23 @@ extension Indexed where Bound == UInt {
     #endif
 }
 
-public enum VectorTestError: Swift::Error {
+extension Indexed where Bound == Int {
 
-    case countOverflow
+    public enum Overflow: Swift::Error {
+
+        case countOverflow
+    }
 }
+
+@available(*, deprecated, message: "rewrite: Indexed<Int>.Overflow")
+public typealias VectorTestError = Indexed<Int>.Overflow
 
 extension Indexed where Bound == Int {
 
     public init(
         _ range: Swift::Range<Swift::Int>,
         transform: @escaping @Sendable (Swift::Int) -> Swift::Int = { $0 }
-    ) throws(VectorTestError) {
+    ) throws(Indexed<Int>.Overflow) {
 
         let distance = range.upperBound - range.lowerBound
 
@@ -63,7 +67,7 @@ extension Indexed where Bound == Int {
             __unchecked: (),
             start: Indexed<Int>.Index(_unchecked: .zero),
             end: Indexed<Int>.Index(_unchecked: Ordinal::Ordinal(count)),
-            transform: { transform(offset + Swift::Int(bitPattern: $0.position.rawValue)) }
+            transform: { transform(offset + Swift::Int(bitPattern: $0)) }
         )
     }
 }

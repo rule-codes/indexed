@@ -1,7 +1,7 @@
 import Indexed
 import Testing
 
-@Suite struct `Controlled mutations preserve indexed bounds and counts` {
+@Suite struct `Mutation Tests` {
     private struct Token: ~Copyable {
         let value: UInt
     }
