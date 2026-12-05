@@ -1077,9 +1077,9 @@ extension `Indexed values generate elements`.`Indexed values generate transforme
         let start = Tagged<Domain, Ordinal>(2)
         let end = Tagged<Domain, Ordinal>(5)
         let vector = Indexed(start..<end)
-        #expect(vector[.init(0)] == start)
-        #expect(vector[.init(2)] == Tagged<Domain, Ordinal>(4))
-        #expect(vector.reversed()[.init(0)] == Tagged<Domain, Ordinal>(4))
-        #expect(vector.reversed()[.init(2)] == start)
+        #expect(vector[.init(exactly: 0)] == start)
+        #expect(vector[.init(exactly: 2)] == Tagged<Domain, Ordinal>(4))
+        #expect(vector.reversed()[.init(exactly: 0)] == Tagged<Domain, Ordinal>(4))
+        #expect(vector.reversed()[.init(exactly: 2)] == start)
     }
 }
