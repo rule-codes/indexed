@@ -64,7 +64,6 @@ extension Indexed where Bound: ~Copyable {
 
 extension Indexed where Bound: ~Copyable {
 
-    /// The elements of `base` from `start` to `end`, which lie within `base`'s bounds with `start <= end`.
     @inlinable
     package init(_ base: borrowing Self, start: Index, end: Index) {
         self.init(__unchecked: (), start: start, end: end, transform: base.transform)
