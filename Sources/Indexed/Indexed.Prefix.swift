@@ -29,6 +29,7 @@ extension Indexed.Prefix where Bound: Copyable {
     @inlinable
     public consuming func `while`(_ predicate: (Bound) -> Bool) -> [Bound] {
         var result: [Bound] = []
+        result.reserveCapacity(Int(clamping: base.count.underlying))
         var i = base.start
         while i < base.end {
             let element = base.transform(i)

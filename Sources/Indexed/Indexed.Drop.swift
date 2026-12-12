@@ -28,6 +28,7 @@ extension Indexed.Drop where Bound: Copyable {
     @inlinable
     public consuming func `while`(_ predicate: (Bound) -> Bool) -> [Bound] {
         var result: [Bound] = []
+        result.reserveCapacity(Int(clamping: base.count.underlying))
         var dropping = true
         var i = base.start
         while i < base.end {
