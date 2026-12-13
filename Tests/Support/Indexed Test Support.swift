@@ -44,9 +44,6 @@ extension Indexed where Bound == Int {
     }
 }
 
-@available(*, deprecated, message: "rewrite: Indexed<Int>.Overflow")
-public typealias VectorTestError = Indexed<Int>.Overflow
-
 extension Indexed where Bound == Int {
 
     public init(

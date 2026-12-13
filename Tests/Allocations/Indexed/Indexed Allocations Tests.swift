@@ -8,7 +8,6 @@
         typealias IndexedIndices = Indexed<Index<Swift.Int>>
 
         // SAFETY: set once at first use and never mutated.
-
         nonisolated(unsafe) static let indexedCount: IndexedInts.Index.Count = 4
         // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let indexedTwo: IndexedInts.Index.Count = 2
@@ -40,7 +39,10 @@
         @Test
         func `Indexed.init(start:end:transform:) makes no allocation`() {
             Self.record("Indexed.init(start:end:transform:)", expected: 0) {
-                Benchmark.consume(try? IndexedInts(start: Self.indexedStart, end: Self.indexedEnd) { _ in 1 })
+                do throws(IndexedInts.Error) {
+                    Benchmark.consume(try IndexedInts(start: Self.indexedStart, end: Self.indexedEnd) { _ in 1 })
+                } catch {
+                }
             }
         }
 
