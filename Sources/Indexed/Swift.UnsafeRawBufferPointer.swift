@@ -5,8 +5,7 @@ public import Ordinal
 extension Swift::UnsafeRawBufferPointer {
 
     @inlinable
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the declaration is the pointer's own initializer; the pointer is its subject, and no span can name an address.
+    @unsafe
     public init<Tag: ~Copyable & ~Escapable>(
         start: UnsafeRawPointer?,
         count: Index::Index<Tag>.Count
