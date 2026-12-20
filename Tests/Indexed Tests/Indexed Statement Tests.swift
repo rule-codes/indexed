@@ -80,7 +80,7 @@ extension `Indexed keeps its stated promises`.`Indexed values regenerate each el
         #expect(Array(range) == Array(indices))
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an index past the end position given as a count traps`() async {
         await #expect(processExitsWith: .failure) {
             enum Domain {}
@@ -88,7 +88,7 @@ extension `Indexed keeps its stated promises`.`Indexed values regenerate each el
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `an offset at the count traps`() async {
         await #expect(processExitsWith: .failure) {
             enum Domain {}
@@ -97,7 +97,7 @@ extension `Indexed keeps its stated promises`.`Indexed values regenerate each el
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a negative offset traps`() async {
         await #expect(processExitsWith: .failure) {
             enum Domain {}
@@ -106,7 +106,7 @@ extension `Indexed keeps its stated promises`.`Indexed values regenerate each el
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `a reversed offset at the count traps`() async {
         await #expect(processExitsWith: .failure) {
             enum Domain {}
