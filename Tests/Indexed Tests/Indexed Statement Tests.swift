@@ -3,16 +3,13 @@ import Synchronization
 import Testing
 
 private final class Calls: Sendable {
-    let count = Mutex(0)
+    let count = Atomic<Int>(0)
 
     func next() -> Int {
-        count.withLock { total in
-            defer { total += 1 }
-            return total
-        }
+        count.add(1, ordering: .sequentiallyConsistent).oldValue
     }
 
-    var total: Int { count.withLock { $0 } }
+    var total: Int { count.load(ordering: .sequentiallyConsistent) }
 }
 
 private struct Serial: ~Copyable {
