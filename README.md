@@ -4,6 +4,14 @@ Use this package when you need a lazily generated, finite run of values addresse
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/indexed", branch: "main")`
+- `.product(name: "Indexed", package: "indexed")`
+- `.product(name: "Indexed Test Support", package: "indexed")`
+
 ## Products
 
 - `Indexed` (library)
@@ -37,4 +45,3 @@ Class: atom.
 ### Indexed_Test_Support
 
 - `Indexed.Overflow` (enum)
-- `VectorTestError` (typealias)
