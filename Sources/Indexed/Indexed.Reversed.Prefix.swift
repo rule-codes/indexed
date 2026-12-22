@@ -58,3 +58,5 @@ extension Indexed.Reversed where Bound: Copyable {
         Prefix(self)
     }
 }
+
+extension Indexed.Reversed.Prefix: Swift.Sendable where Bound: Swift.Sendable {}

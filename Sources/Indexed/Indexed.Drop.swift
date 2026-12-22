@@ -54,3 +54,5 @@ extension Indexed where Bound: Copyable {
         Drop(self)
     }
 }
+
+extension Indexed.Drop: Swift.Sendable where Bound: Swift.Sendable {}

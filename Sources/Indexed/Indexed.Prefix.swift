@@ -49,3 +49,5 @@ extension Indexed where Bound: Copyable {
         Prefix(self)
     }
 }
+
+extension Indexed.Prefix: Swift.Sendable where Bound: Swift.Sendable {}
