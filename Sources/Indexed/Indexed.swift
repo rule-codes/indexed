@@ -117,11 +117,6 @@ extension Indexed where Bound: ~Copyable {
     }
 
     @inlinable
-    package borrowing func _makeSequenceIterator() -> Iterator {
-        Iterator(current: start, end: end, transform: transform)
-    }
-
-    @inlinable
     package mutating func _clear() {
         _start = end
         _count = .zero
@@ -136,10 +131,6 @@ extension Indexed where Bound: ~Copyable {
     public var drain: Property<Drain, Self>.Inout {
         mutating _read {
             yield Property<Drain, Self>.Inout(&self)
-        }
-        mutating _modify {
-            var accessor = Property<Drain, Self>.Inout(&self)
-            yield &accessor
         }
     }
 }
@@ -160,8 +151,7 @@ extension Indexed {
     where Bound == Index::Index<Tag> {
         let vectorOffset: Indexed<Bound>.Index.Offset = offset.retag()
         precondition(
-            vectorOffset >= .zero && vectorOffset.difference.magnitude.value < count.underlying,
-            "Offset out of bounds"
+            vectorOffset >= .zero && vectorOffset.difference.magnitude.value < count.underlying
         )
 
         let position = start.advance.saturating(by: Indexed<Bound>.Index.Count(vectorOffset.difference.magnitude.value))

@@ -120,11 +120,6 @@ extension Indexed.Reversed where Bound: ~Copyable {
     }
 
     @inlinable
-    package borrowing func _makeSequenceIterator() -> Iterator {
-        Iterator(start: start, end: end, transform: transform)
-    }
-
-    @inlinable
     package mutating func _clear() {
         start = end
         _count = .zero
@@ -139,10 +134,6 @@ extension Indexed.Reversed where Bound: ~Copyable {
     public var drain: Property<Indexed<Bound>.Drain, Self>.Inout {
         mutating _read {
             yield Property<Indexed<Bound>.Drain, Self>.Inout(&self)
-        }
-        mutating _modify {
-            var accessor = Property<Indexed<Bound>.Drain, Self>.Inout(&self)
-            yield &accessor
         }
     }
 }
@@ -163,8 +154,7 @@ extension Indexed.Reversed {
     where Bound == Index::Index<Tag> {
         let vectorOffset: Indexed<Bound>.Index.Offset = offset.retag()
         precondition(
-            vectorOffset >= .zero && vectorOffset.difference.magnitude.value < count.underlying,
-            "Offset out of bounds"
+            vectorOffset >= .zero && vectorOffset.difference.magnitude.value < count.underlying
         )
 
         let position = end.predecessor.saturating().retreat.saturating(

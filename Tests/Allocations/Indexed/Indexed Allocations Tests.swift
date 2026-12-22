@@ -319,20 +319,6 @@
         }
 
         @Test
-        func `Property.borrowing(_:) of Indexed makes no allocation`() {
-            Self.record("Property.borrowing(_: (borrowing Bound) throws(E) -> Void)", expected: 0) {
-                Self.indexedValue.forEach.borrowing { Benchmark.consume($0) }
-            }
-        }
-
-        @Test
-        func `Property.borrowing(_:) of Indexed.Reversed makes no allocation`() {
-            Self.record("Property.borrowing(_: (borrowing Bound) throws(E) -> Void)", expected: 0) {
-                Self.indexedValue.reversed().forEach.borrowing { Benchmark.consume($0) }
-            }
-        }
-
-        @Test
         func `Property.Inout.callAsFunction(_:) of Indexed makes no allocation`() {
             Self.record("Property.Inout.callAsFunction(_: (consuming Bound) -> Void)", expected: 0) {
                 var value = Self.indexedValue

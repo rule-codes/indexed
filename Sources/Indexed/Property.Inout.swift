@@ -3,14 +3,14 @@ public import Property
 extension Property.Inout where Base: ~Copyable {
 
     @inlinable
-    public mutating func callAsFunction<Bound: ~Copyable>(
+    public func callAsFunction<Bound: ~Copyable>(
         _ body: (consuming Bound) -> Void
     ) where Tag == Indexed<Bound>.Drain, Base == Indexed<Bound> {
         Self.drain(base, body)
     }
 
     @inlinable
-    public mutating func callAsFunction<Bound: ~Copyable>(
+    public func callAsFunction<Bound: ~Copyable>(
         _ body: (consuming Bound) -> Void
     ) where Tag == Indexed<Bound>.Drain, Base == Indexed<Bound>.Reversed {
         Self.drain(base, body)

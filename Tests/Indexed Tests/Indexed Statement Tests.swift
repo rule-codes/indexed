@@ -127,6 +127,7 @@ extension `Indexed keeps its stated promises`.`Indexed values regenerate each el
         let byteCount = buffer.count
         let aligned = UInt(bitPattern: base) % 8 == 0
         let stored = unsafe buffer[3]
+        let read = unsafe buffer[Index<Domain>(3)]
         let viewCount = view.count
         let viewed = unsafe view[Index<Domain>(3)]
         let windowCount = window.count
@@ -135,6 +136,7 @@ extension `Indexed keeps its stated promises`.`Indexed values regenerate each el
         #expect(byteCount == 8)
         #expect(aligned)
         #expect(stored == 42)
+        #expect(read == 42)
         #expect(viewCount == 4)
         #expect(viewed == 42)
         #expect(windowCount == 4)
