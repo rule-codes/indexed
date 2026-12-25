@@ -306,21 +306,21 @@
         }
         @Test
         func `Property.callAsFunction(_:) of Indexed makes no allocation`() {
-            Self.record("Property.callAsFunction(_: (borrowing Bound) throws(E) -> Void)", expected: 0) {
+            Self.record("Property.callAsFunction(_: (borrowing Bound) throws(E) -> Void) where Base == Indexed<Bound>, E: Error, Tag == Indexed<Bound>.ForEach", expected: 0) {
                 Self.indexedValue.forEach { Benchmark.consume($0) }
             }
         }
 
         @Test
         func `Property.callAsFunction(_:) of Indexed.Reversed makes no allocation`() {
-            Self.record("Property.callAsFunction(_: (borrowing Bound) throws(E) -> Void)", expected: 0) {
+            Self.record("Property.callAsFunction(_: (borrowing Bound) throws(E) -> Void) where Base == Indexed<Bound>.Reversed, E: Error, Tag == Indexed<Bound>.ForEach", expected: 0) {
                 Self.indexedValue.reversed().forEach { Benchmark.consume($0) }
             }
         }
 
         @Test
         func `Property.Inout.callAsFunction(_:) of Indexed makes no allocation`() {
-            Self.record("Property.Inout.callAsFunction(_: (consuming Bound) -> Void)", expected: 0) {
+            Self.record("Property.Inout.callAsFunction(_: (consuming Bound) -> Void) where Base == Indexed<Bound>, Tag == Indexed<Bound>.Drain", expected: 0) {
                 var value = Self.indexedValue
                 value.drain { Benchmark.consume($0) }
             }
@@ -328,7 +328,7 @@
 
         @Test
         func `Property.Inout.callAsFunction(_:) of Indexed.Reversed makes no allocation`() {
-            Self.record("Property.Inout.callAsFunction(_: (consuming Bound) -> Void)", expected: 0) {
+            Self.record("Property.Inout.callAsFunction(_: (consuming Bound) -> Void) where Base == Indexed<Bound>.Reversed, Tag == Indexed<Bound>.Drain", expected: 0) {
                 var value = Self.indexedValue.reversed()
                 value.drain { Benchmark.consume($0) }
             }
